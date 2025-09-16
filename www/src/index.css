@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Typing Trainer Design System */
+
+@layer base {
+  :root {
+    /* Core colors */
+    --background: 240 20% 98%;
+    --foreground: 240 10% 15%;
+
+    /* Card colors */
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 15%;
+
+    /* Interactive elements */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 91% 70%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 217 91% 60%;
+
+    /* Special colors for typing trainer */
+    --typing-correct: 142 76% 36%;
+    --typing-incorrect: 0 84% 60%;
+    --typing-active: 217 91% 60%;
+    --typing-inactive: 240 5% 86%;
+    
+    /* Keyboard colors */
+    --key-base: 0 0% 100%;
+    --key-highlight: 217 91% 60%;
+    --key-pressed: 142 76% 36%;
+    
+    /* Progress colors */
+    --progress-bg: 240 5% 90%;
+    --progress-fill: 217 91% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 70%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 46%));
+    --gradient-bg: linear-gradient(180deg, hsl(240 20% 98%), hsl(240 15% 96%));
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px -4px hsl(240 10% 15% / 0.1);
+    --shadow-key: 0 2px 8px -2px hsl(240 10% 15% / 0.15);
+    --shadow-active: 0 0 20px hsl(217 91% 60% / 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 10% 8%;
+    --foreground: 240 5% 90%;
+    --card: 240 10% 12%;
+    --card-foreground: 240 5% 90%;
+    --primary: 217 91% 65%;
+    --primary-foreground: 240 10% 8%;
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 240 5% 90%;
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 64%;
+    --accent: 142 76% 45%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --key-base: 240 4% 16%;
+    --typing-inactive: 240 4% 20%;
+    --progress-bg: 240 4% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  .typing-box {
+    @apply w-12 h-16 border-2 rounded-xl flex items-center justify-center text-xl font-mono transition-all duration-300;
+    border-color: hsl(var(--typing-inactive));
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-key);
+  }
+
+  .typing-box.active {
+    border-color: hsl(var(--typing-active));
+    box-shadow: var(--shadow-active);
+    transform: scale(1.05);
+  }
+
+  .typing-box.correct {
+    border-color: hsl(var(--typing-correct));
+    background: hsl(var(--typing-correct) / 0.1);
+  }
+
+  .typing-box.incorrect {
+    border-color: hsl(var(--typing-incorrect));
+    background: hsl(var(--typing-incorrect) / 0.1);
+    animation: shake 0.3s ease-in-out;
+  }
+
+  .keyboard-key {
+    @apply rounded-lg border transition-all duration-200 flex items-center justify-center font-mono font-medium;
+    background: hsl(var(--key-base));
+    border-color: hsl(var(--border));
+    box-shadow: var(--shadow-key);
+    min-width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .keyboard-key.highlight {
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    transform: scale(1.1);
+    box-shadow: var(--shadow-active);
+  }
+
+  .keyboard-key.pressed {
+    background: var(--gradient-success);
+    color: hsl(var(--accent-foreground));
+    transform: scale(0.95);
+  }
+
+  .level-card {
+    @apply bg-card rounded-2xl p-6 transition-all duration-300 cursor-pointer border;
+    box-shadow: var(--shadow-card);
+  }
+
+  .level-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px -8px hsl(var(--foreground) / 0.15);
+  }
+
+  .level-card.completed {
+    background: var(--gradient-success);
+    color: hsl(var(--accent-foreground));
+  }
+
+  .level-card.locked {
+    @apply opacity-50 cursor-not-allowed;
+    background: hsl(var(--muted));
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--shadow-active); }
+    50% { box-shadow: 0 0 30px hsl(var(--typing-active) / 0.6); }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
+
